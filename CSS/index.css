@@ -1,0 +1,87 @@
+@charset "UTF-8";
+
+/* ========================
+   index.css — トップページ専用
+======================== */
+
+/* Main Visual
+------------------------ */
+.mainvisual {
+  margin-top: 65px;
+  margin-bottom: 0;
+  position: relative;
+  overflow: hidden;
+}
+.mainvisual img {
+  width: 100%;
+  height: 90vh;
+  object-fit: cover;
+}
+.mainvisual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 55%, rgba(248,247,244,0.6) 100%);
+}
+
+/* Introduction
+------------------------ */
+.introduction {
+  padding: 90px 40px;
+  text-align: center;
+}
+.introduction .catchphrase {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 4vw, 34px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+
+/* Favorite Photos
+------------------------ */
+.Photos {
+  padding: 120px 0;
+  background-color: var(--color-bg);
+}
+.Photos .section-title-large {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 8vw, 80px);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: var(--color-text);
+  margin-bottom: 60px;
+}
+.Photos .img-group {
+  height: 1150px;
+  position: relative;
+}
+.Photos .img-group img {
+  border-radius: 2px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+.Photos .img-group .img1 { max-width: 400px; position: absolute; top: 0;     left: 48%; z-index: 30; }
+.Photos .img-group .img2 { max-width: 400px; position: absolute; top: 170px; left: 10%; z-index: 20; }
+.Photos .img-group .img3 { max-width: 400px; position: absolute; top: 570px; left: 48%; z-index: 10; }
+.Photos .img-group .img4 { max-width: 600px; position: absolute; top: 800px; left: 6%;  z-index: 5;  }
+
+/* Smartphone
+------------------------ */
+@media screen and (max-width: 767px) {
+  .mainvisual img  { height: 60vh; }
+  .introduction    { padding: 60px 20px; }
+
+  .Photos          { padding: 60px 0; }
+  .Photos .img-group {
+    height: auto;
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .Photos .img-group > div {
+    max-width: 100% !important;
+    position: static !important;
+  }
+}

@@ -1,0 +1,73 @@
+@charset "UTF-8";
+
+/* ========================
+   about.css — Aboutページ専用
+======================== */
+
+.about-page-wrap {
+  padding-bottom: 120px;
+}
+
+/* カードグリッド
+------------------------ */
+.about-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.about-list li {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.about-list li:hover {
+  box-shadow: 0 12px 36px rgba(0,0,0,0.07);
+  transform: translateY(-4px);
+}
+
+/* カード画像
+------------------------ */
+.about-list .li-img {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+}
+.about-list .li-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.about-list li:hover .li-img img { transform: scale(1.04); }
+
+/* カード本文
+------------------------ */
+.about-list .li-body { padding: 26px 24px 30px; }
+
+.about-list li h3 {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-text);
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+.about-list li p {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--color-text-muted);
+}
+
+/* Smartphone
+------------------------ */
+@media screen and (max-width: 767px) {
+  .about-page-wrap { padding-bottom: 70px; }
+
+  .about-list {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
